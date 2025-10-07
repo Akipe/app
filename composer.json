@@ -1,0 +1,19 @@
+{
+    "name": "akipe/ldap-carddav-new",
+    "type": "project",
+    "license": "GPL-3.0-or-later",
+    "autoload": {
+        "psr-4": {
+            "Akipe\\LdapCarddavNew\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Akipe"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-ldap": "*"
+    }
+}

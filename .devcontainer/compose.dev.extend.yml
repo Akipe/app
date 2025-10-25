@@ -5,3 +5,10 @@ services:
         client_host=localhost
         client_port=9003
         idekey=VSCODE
+    depends_on: !reset null
+
+  nginx:
+    depends_on: !reset null
+
+  ldap-admin:
+    depends_on: !reset null

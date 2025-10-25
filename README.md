@@ -14,3 +14,10 @@ podman-compose -f compose.dev.yml build
 podman-compose -f compose.dev.yml up -d
 podman-compose -f compose.dev.yml down
 ```
+
+URL :
+
+- app : http://localhost:8088/
+- phpLDAPadmin : http://localhost:8089/
+
+DAV account : admin / admin

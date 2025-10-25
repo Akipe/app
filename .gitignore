@@ -1,8 +1,28 @@
-# app
+### App ###
 
+# Configuration
 /config/.env
 
-# composer
+# Logs
+/var/log/**/*
+!/var/log/**/
+!/var/log/**/**/.gitkeep
 
+# cache
+/var/cache/*
+!/var/cache/.gitkeep
+
+### Composer ###
 composer.phar
 /vendor/
+
+### PHP-CS-Fixer ###
+
+# Local config
+.php-cs-fixer.php
+
+### PHPUnit ###
+
+# Generated files
+.phpunit.result.cache
+.phpunit.cache

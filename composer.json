@@ -13,7 +13,9 @@
     }
   ],
   "scripts": {
-    "codefix": "vendor/bin/php-cs-fixer fix"
+    "codefix": "vendor/bin/php-cs-fixer fix",
+    "container-podman-up": "podman-compose -f compose.dev.yml down;podman-compose -f compose.dev.yml build;podman-compose -f compose.dev.yml up -d",
+    "container-podman-down": "podman-compose -f compose.dev.yml down"
   },
   "require": {
     "php": "^8.3",

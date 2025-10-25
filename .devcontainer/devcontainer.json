@@ -15,7 +15,10 @@
       "extensions": [
         "xdebug.php-debug",
         "esbenp.prettier-vscode",
-        "mansoorkhan96.php-cs-fixer"
+        "mansoorkhan96.php-cs-fixer",
+        "editorconfig.editorconfig",
+        "streetsidesoftware.code-spell-checker",
+        "bmewburn.vscode-intelephense-client"
       ]
     }
   }

@@ -18,7 +18,8 @@
         "mansoorkhan96.php-cs-fixer",
         "editorconfig.editorconfig",
         "streetsidesoftware.code-spell-checker",
-        "bmewburn.vscode-intelephense-client"
+        "bmewburn.vscode-intelephense-client",
+        "sanderronde.phpstan-vscode"
       ]
     }
   }

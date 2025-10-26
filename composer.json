@@ -14,6 +14,7 @@
   ],
   "scripts": {
     "codefix": "vendor/bin/php-cs-fixer fix",
+    "codecheck": "vendor/bin/phpstan.phar analyse -c phpstan.neon",
     "container-podman-up": "podman-compose -f compose.dev.yml down;podman-compose -f compose.dev.yml build;podman-compose -f compose.dev.yml up -d",
     "container-podman-down": "podman-compose -f compose.dev.yml down"
   },
@@ -33,6 +34,7 @@
   },
   "require-dev": {
     "phpunit/phpunit": "^12.4",
-    "friendsofphp/php-cs-fixer": "*"
+    "friendsofphp/php-cs-fixer": "*",
+    "phpstan/phpstan": "^2.1"
   }
 }

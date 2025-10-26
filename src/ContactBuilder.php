@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Akipe\LdapCarddavNew;
+
+use Akipe\LdapCarddavNew\LDAP\LDAPAttributes;
+
+final class ContactBuilder
+{
+    public function entryFromLdap(array $entry): Contact
+    {
+        $contact = new Contact(
+            $entry[LDAPAttributes::ID],
+            $entry[LDAPAttributes::FIRST_NAME][0],
+            $entry[LDAPAttributes::LAST_NAME][0],
+            LDAPAttributes::getValue($entry, LDAPAttributes::EMAIL),
+            LDAPAttributes::getValue($entry, LDAPAttributes::PHOTO),
+            LDAPAttributes::getValue($entry, LDAPAttributes::TITLE),
+            LDAPAttributes::getValue($entry, LDAPAttributes::DESCRIPTION),
+            LDAPAttributes::getValue($entry, LDAPAttributes::DISPLAY_NAME),
+            LDAPAttributes::getValue($entry, LDAPAttributes::OBJECT_CLASS),
+            LDAPAttributes::getValue($entry, LDAPAttributes::EMPLOYEE_TYPE),
+            LDAPAttributes::getValue($entry, LDAPAttributes::OU),
+            LDAPAttributes::getValue($entry, LDAPAttributes::UID),
+            LDAPAttributes::getValue($entry, LDAPAttributes::UUID),
+            LDAPAttributes::getValue($entry, LDAPAttributes::PASSWORD),
+            LDAPAttributes::getValue($entry, LDAPAttributes::DATE_CREATION),
+            LDAPAttributes::getValue($entry, LDAPAttributes::DATE_MODIFICATION),
+        );
+
+        return $contact;
+    }
+
+    public function entriesFromLdap(array $entries): array
+    {
+        $listContacts = [];
+
+        foreach ($entries as $entry) {
+            if (is_array($entry)) {
+                array_push($listContacts, $this->entryFromLdap($entry));
+            }
+        }
+
+        return $listContacts;
+    }
+}

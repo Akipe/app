@@ -19,7 +19,8 @@
         "editorconfig.editorconfig",
         "streetsidesoftware.code-spell-checker",
         "bmewburn.vscode-intelephense-client",
-        "sanderronde.phpstan-vscode"
+        "sanderronde.phpstan-vscode",
+        "recca0120.vscode-phpunit"
       ]
     }
   }

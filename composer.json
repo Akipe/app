@@ -4,7 +4,8 @@
   "license": "GPL-3.0-or-later",
   "autoload": {
     "psr-4": {
-      "Akipe\\LdapCarddavNew\\": "src/"
+      "Akipe\\LdapCarddavNew\\": "src/",
+      "Akipe\\LdapCarddavNewTest\\": "tests/"
     }
   },
   "authors": [
@@ -15,6 +16,7 @@
   "scripts": {
     "codefix": "vendor/bin/php-cs-fixer fix",
     "codecheck": "vendor/bin/phpstan.phar analyse -c phpstan.neon",
+    "codetest": "/vendor/bin/phpunit",
     "container-podman-up": "podman-compose -f compose.dev.yml down;podman-compose -f compose.dev.yml build;podman-compose -f compose.dev.yml up -d",
     "container-podman-down": "podman-compose -f compose.dev.yml down"
   },
@@ -33,7 +35,7 @@
     "ext-spl": "*"
   },
   "require-dev": {
-    "phpunit/phpunit": "^12.4",
+    "phpunit/phpunit": "^12",
     "friendsofphp/php-cs-fixer": "*",
     "phpstan/phpstan": "^2.1"
   }

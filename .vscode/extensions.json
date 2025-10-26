@@ -10,7 +10,8 @@
     "editorconfig.editorconfig",
     "streetsidesoftware.code-spell-checker",
     "bmewburn.vscode-intelephense-client",
-    "sanderronde.phpstan-vscode"
+    "sanderronde.phpstan-vscode",
+    "recca0120.vscode-phpunit"
   ],
   // List of extensions recommended by VS Code that should not be recommended for users of this workspace.
   "unwantedRecommendations": []

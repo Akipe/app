@@ -8,10 +8,11 @@ use Akipe\LdapCarddavNew\LDAP\LDAPAttributes;
 use Sabre\CardDAV\Backend\AbstractBackend;
 use Sabre\DAV\PropPatch;
 use Sabre\VObject\Component\VCard;
+use Akipe\LdapCarddavNew\Contact;
+use DateTimeImmutable;
 
 // https://github.com/sabre-io/dav/blob/master/lib/CardDAV/Backend/BackendInterface.php
 // https://github.com/sabre-io/dav/blob/master/lib/DAVACL/PrincipalBackend/AbstractBackend.php
-/** @package Akipe\LdapCarddavNew\WebDAV */
 final class CardDAVBackendLDAP extends AbstractBackend
 {
     /**
@@ -146,16 +147,23 @@ final class CardDAVBackendLDAP extends AbstractBackend
         $cards = [];
 
         foreach ($this->listContacts as $contact) {
-            $lastModifiedDate = LDAPAttributes::castTimestampToDateTime(
-                $contact->modifytimestamp
-            );
+            /**
+             * @var DateTimeImmutable|false $lastModifiedDate
+             */
+            $lastModifiedDate = false;
+
+            if (!empty($contact->modifytimestamp)) {
+                $lastModifiedDate = LDAPAttributes::castTimestampToDateTime(
+                    $contact->modifytimestamp
+                );
+            }
 
             array_push(
                 $cards,
                 [
                     'id' => $contact->entryuuid,
                     'uri' => $contact->id,
-                    'lastmodified' => $lastModifiedDate->getTimestamp(),
+                    'lastmodified' => !empty($lastModifiedDate) ? $lastModifiedDate->getTimestamp() : '0',
                     'etag' => $contact->entryuuid,
                     'size' => 984,
                 ]
@@ -176,15 +184,22 @@ final class CardDAVBackendLDAP extends AbstractBackend
      * @param mixed  $addressBookId
      * @param string $cardUri
      *
-     * @return array
+     * @return array|false
      */
     public function getCard($addressBookId, $cardUri)
     {
         foreach ($this->listContacts as $contact) {
             if ($cardUri === $contact->id) {
-                $lastModifiedDate = LDAPAttributes::castTimestampToDateTime(
-                    $contact->modifytimestamp
-                );
+                /**
+                 * @var DateTimeImmutable|false $lastModifiedDate
+                 */
+                $lastModifiedDate = false;
+
+                if (!empty($contact->modifytimestamp)) {
+                    $lastModifiedDate = LDAPAttributes::castTimestampToDateTime(
+                        $contact->modifytimestamp
+                    );
+                }
 
                 $vCardAttributes = [
                     'VERSION' => '4.0',
@@ -214,12 +229,14 @@ final class CardDAVBackendLDAP extends AbstractBackend
                     'id' => $contact->entryuuid,
                     'carddata' => $card->serialize(),
                     'uri' => $contact->id,
-                    'lastmodified' => $lastModifiedDate->getTimestamp(),
+                    'lastmodified' => !empty($lastModifiedDate) ? $lastModifiedDate->getTimestamp() : '0',
                     'etag' => '"33f621ebc2270580581fb330cf21f4af"',
                     'size' => 984,
                 ];
             }
         }
+
+        return false;
     }
 
     /**
@@ -253,6 +270,7 @@ final class CardDAVBackendLDAP extends AbstractBackend
         $cardUri,
         $cardData
     ) {
+        return null;
     }
 
     /**
@@ -286,6 +304,7 @@ final class CardDAVBackendLDAP extends AbstractBackend
         $cardUri,
         $cardData
     ) {
+        return null;
     }
 
     /**
@@ -300,5 +319,6 @@ final class CardDAVBackendLDAP extends AbstractBackend
         $addressBookId,
         $cardUri
     ) {
+        return false;
     }
 }

@@ -26,21 +26,34 @@ final class LDAPAttributes
     public const DATE_CREATION = 'createtimestamp';
     public const DATE_MODIFICATION = 'modifytimestamp';
 
+    public static function getId(array $ldapEntry): ?string
+    {
+        if (!is_string($ldapEntry[self::ID])) {
+            return null;
+        }
+
+        return (string) ($ldapEntry[self::ID]);
+    }
+
     public static function getValue(array $ldapEntry, string $attribute): ?string
     {
         if (
-            empty($ldapEntry[$attribute]) ||
+            !is_array($ldapEntry[$attribute]) ||
             empty($ldapEntry[$attribute][0])
         ) {
             return null;
         }
 
-        return $ldapEntry[$attribute][0];
+        if (!is_string($ldapEntry[$attribute][0])) {
+            return null;
+        }
+
+        return (string) $ldapEntry[$attribute][0];
     }
 
     public static function castTimestampToDateTime(
         string $timestamp
-    ): DateTimeImmutable {
+    ): DateTimeImmutable|false {
         // 20251025203840Z
         return DateTimeImmutable::createFromFormat(
             'YmjHis',

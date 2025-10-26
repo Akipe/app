@@ -76,8 +76,12 @@ final class Contact
     ) {
     }
 
-    public function isPasswordCorrect($password): bool
+    public function isPasswordCorrect(string $password): bool
     {
+        if (empty($this->userpassword)) {
+            return false;
+        }
+
         return SSHA::check($password, $this->userpassword);
     }
 }

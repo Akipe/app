@@ -25,6 +25,10 @@ final class DAVAuthBackendLDAP extends AbstractDigest
      */
     public function getDigestHash($realm, $username)
     {
+        if (empty($realm) || empty($username)) {
+            return null;
+        }
+
         return md5('admin:SabreDAV:admin');
     }
 }

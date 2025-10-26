@@ -15,10 +15,12 @@ final class DotEnv
 
     public function load(): void
     {
-        foreach (
-            parse_ini_file($this->path) as $key => $value
-        ) {
-            $_ENV[$key] = $value;
+        $parsedEnvFile = parse_ini_file($this->path);
+
+        if (!empty($parsedEnvFile)) {
+            foreach ($parsedEnvFile as $key => $value) {
+                $_ENV[$key] = $value;
+            }
         }
     }
 }

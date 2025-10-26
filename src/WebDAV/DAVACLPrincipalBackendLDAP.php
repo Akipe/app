@@ -10,7 +10,7 @@ use Sabre\DAVACL\PrincipalBackend\AbstractBackend;
 
 final class DAVACLPrincipalBackendLDAP extends AbstractBackend
 {
-    protected $fieldMap = [
+    protected array $fieldMap = [
         '{DAV:}displayname' => [
             'dbField' => 'displayname',
         ],
@@ -52,15 +52,18 @@ final class DAVACLPrincipalBackendLDAP extends AbstractBackend
         $prefixPath,
         array $searchProperties,
         $test = 'allof'
-    ): void {
+    ) {
+        return [];
     }
 
-    public function findByUri($uri, $principalPrefix): void
+    public function findByUri($uri, $principalPrefix)
     {
+        return null;
     }
 
-    public function getGroupMemberSet($principal): void
+    public function getGroupMemberSet($principal)
     {
+        return [];
     }
 
     public function getGroupMembership($principal)
@@ -73,11 +76,11 @@ final class DAVACLPrincipalBackendLDAP extends AbstractBackend
         ];
     }
 
-    public function setGroupMemberSet($principal, array $members): void
+    public function setGroupMemberSet(mixed $principal, array $members): void
     {
     }
 
-    public function createPrincipal($path, MkCol $mkCol): void
+    public function createPrincipal(string $path, MkCol $mkCol): void
     {
     }
 }

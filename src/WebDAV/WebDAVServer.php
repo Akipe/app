@@ -12,6 +12,7 @@ use Sabre\DAV\Browser\Plugin as BrowserPlugin;
 use Sabre\CardDAV\Plugin as CardDAVPlugin;
 use Sabre\DAVACL\Plugin as DAVACLPlugin;
 use Sabre\DAV\Sync\Plugin as SyncPlugin;
+use Akipe\LdapCarddavNew\Contact;
 
 final class WebDAVServer
 {
@@ -19,6 +20,10 @@ final class WebDAVServer
 
     private Server $server;
 
+    /**
+     * @param  Contact[] $listContacts
+     * @return void
+     */
     public function __construct(array $listContacts)
     {
         $authBackend = new DAVAuthBackendLDAP();

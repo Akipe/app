@@ -11,7 +11,7 @@ final class SSHA
     public const SALT_MULTIPLIER_CHAR_PATTERN = 4;
     public const SALT_SIZE = 4;
 
-    public function encode($password)
+    public function encode(string $password): string
     {
         $salt = self::generateSalt();
 
@@ -45,16 +45,26 @@ final class SSHA
 
     private static function extractSaltFrom(string $hashedPassword): string
     {
+        if (empty($hashedPassword)) {
+            return '';
+        }
+
+        $passwordSaltBase64Decode = base64_decode(
+            substr($hashedPassword, 6),
+            true
+        );
+
+        if (empty($passwordSaltBase64Decode)) {
+            return '';
+        }
+
         return substr(
-            base64_decode(
-                substr($hashedPassword, 6),
-                true
-            ),
+            $passwordSaltBase64Decode,
             20
         );
     }
 
-    private static function hashPasswordWithSalt($password, $salt): string
+    private static function hashPasswordWithSalt(string $password, string $salt): string
     {
         return '{SSHA}' .
             base64_encode(

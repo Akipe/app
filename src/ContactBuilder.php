@@ -11,9 +11,9 @@ final class ContactBuilder
     public function entryFromLdap(array $entry): Contact
     {
         $contact = new Contact(
-            $entry[LDAPAttributes::ID],
-            $entry[LDAPAttributes::FIRST_NAME][0],
-            $entry[LDAPAttributes::LAST_NAME][0],
+            LDAPAttributes::getId($entry) ?? 'id',
+            LDAPAttributes::getValue($entry, LDAPAttributes::FIRST_NAME) ?? 'firstname',
+            LDAPAttributes::getValue($entry, LDAPAttributes::LAST_NAME) ?? 'lastname',
             LDAPAttributes::getValue($entry, LDAPAttributes::EMAIL),
             LDAPAttributes::getValue($entry, LDAPAttributes::PHOTO),
             LDAPAttributes::getValue($entry, LDAPAttributes::TITLE),

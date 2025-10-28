@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNew\Utils;
+namespace Akipe\DirectoryWays\Utils;
 
 // https://gitlab.adullact.net/prodige/bdl_prodige_core/-/blob/5.0.121/Services/PasswordEncoder.php
 final class SSHA

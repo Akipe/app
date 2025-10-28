@@ -20,16 +20,28 @@ return (new Config())
         '@PHP8x3Migration' => true,
         '@PER-CS:risky' => true,
         'array_indentation' => true,
-        'array_syntax' => ['syntax' => 'short'],
+        'array_syntax' => [
+            'syntax' => 'short',
+        ],
         'combine_consecutive_unsets' => true,
-        'class_attributes_separation' => ['elements' => ['method' => 'one']],
+        'class_attributes_separation' => [
+            'elements' => [
+                'method' => 'one',
+            ]
+        ],
         'multiline_whitespace_before_semicolons' => false,
         'single_quote' => true,
         'visibility_required' => true,
-        'ordered_imports' => ['imports_order' => ['class', 'function', 'const'], 'sort_algorithm' => 'none'],
-
+        'ordered_imports' => [
+            'imports_order' => [
+                'class',
+                'function',
+                'const',
+            ],
+            'sort_algorithm' => 'none',
+        ],
         'binary_operator_spaces' => [
-            'operators' => []
+            'operators' => [],
         ],
         'braces' => [
             'allow_single_line_closure' => true,
@@ -37,7 +49,9 @@ return (new Config())
         'concat_space' => ['spacing' => 'one'],
         'declare_equal_normalize' => true,
         'function_typehint_space' => true,
-        'single_line_comment_style' => ['comment_types' => ['hash']],
+        'single_line_comment_style' => [
+            'comment_types' => ['hash'],
+        ],
         'include' => true,
         'lowercase_cast' => true,
         'lowercase_static_reference' => true,
@@ -70,9 +84,14 @@ return (new Config())
         'return_type_declaration' => true,
         'short_scalar_cast' => true,
         'ternary_operator_spaces' => true,
-        'trailing_comma_in_multiline' => ['elements' => [], 'after_heredoc' => false],
+        'trailing_comma_in_multiline' => [
+            'elements' => [],
+            'after_heredoc' => false,
+        ],
         'single_trait_insert_per_statement' => true,
-        'single_import_per_statement' => ['group_to_single_imports' => false],
+        'single_import_per_statement' => [
+            'group_to_single_imports' => false,
+        ],
         'trim_array_spaces' => true,
         'unary_operator_spaces' => true,
         'whitespace_after_comma_in_array' => true,
@@ -92,9 +111,8 @@ return (new Config())
             'import_functions' => true,
         ],
         'method_argument_space' => [
-            'on_multiline' => 'ensure_fully_multiline'
+            'on_multiline' => 'ensure_fully_multiline',
         ],
-
         // Risk
         'strict_comparison' => true,
         'declare_strict_types' => true,

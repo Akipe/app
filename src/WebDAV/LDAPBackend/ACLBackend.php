@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNew\WebDAV;
+namespace Akipe\DirectoryWays\WebDAV\LDAPBackend;
 
 use Sabre\DAV;
 use Sabre\DAV\MkCol;
 use Sabre\DAVACL\PrincipalBackend\AbstractBackend;
 
-final class DAVACLPrincipalBackendLDAP extends AbstractBackend
+final class ACLBackend extends AbstractBackend
 {
     protected array $fieldMap = [
         '{DAV:}displayname' => [

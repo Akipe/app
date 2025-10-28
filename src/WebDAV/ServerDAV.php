@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNew\WebDAV;
+namespace Akipe\DirectoryWays\WebDAV;
 
 use Sabre\CardDAV\AddressBookRoot;
 use Sabre\DAV\Server;
@@ -12,9 +12,12 @@ use Sabre\DAV\Browser\Plugin as BrowserPlugin;
 use Sabre\CardDAV\Plugin as CardDAVPlugin;
 use Sabre\DAVACL\Plugin as DAVACLPlugin;
 use Sabre\DAV\Sync\Plugin as SyncPlugin;
-use Akipe\LdapCarddavNew\Contact;
+use Akipe\DirectoryWays\Contact;
+use Akipe\DirectoryWays\WebDAV\LDAPBackend\ACLBackend;
+use Akipe\DirectoryWays\WebDAV\LDAPBackend\AuthBackend;
+use Akipe\DirectoryWays\WebDAV\LDAPBackend\CardDAVBackend;
 
-final class WebDAVServer
+final class ServerDAV
 {
     public const BASE_URI = '/';
 
@@ -26,9 +29,9 @@ final class WebDAVServer
      */
     public function __construct(array $listContacts)
     {
-        $authBackend = new DAVAuthBackendLDAP();
-        $principalBackend = new DAVACLPrincipalBackendLDAP();
-        $carddavBackend = new CardDAVBackendLDAP($listContacts);
+        $authBackend = new AuthBackend();
+        $principalBackend = new ACLBackend();
+        $carddavBackend = new CardDAVBackend($listContacts);
 
         $nodes = [
             new PrincipalCollection($principalBackend),

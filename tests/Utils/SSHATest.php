@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNewTest\Utils;
+namespace Akipe\DirectoryWaysTest\Utils;
 
-use Akipe\LdapCarddavNew\Utils\SSHA;
+use Akipe\DirectoryWays\Utils\SSHA;
 use PHPUnit\Framework\TestCase;
 
 final class SSHATest extends TestCase

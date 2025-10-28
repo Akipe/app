@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Akipe\LdapCarddavNew\ContactBuilder;
-use Akipe\LdapCarddavNew\LDAP\LDAPConnection;
-use Akipe\LdapCarddavNew\Utils\DotEnv;
-use Akipe\LdapCarddavNew\WebDAV\WebDAVServer;
+use Akipe\DirectoryWays\ContactBuilder;
+use Akipe\DirectoryWays\LDAP\LDAPConnection;
+use Akipe\DirectoryWays\Utils\DotEnv;
+use Akipe\DirectoryWays\WebDAV\ServerDAV;
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -31,5 +31,5 @@ if (!$entries) {
 
 $listContacts = new ContactBuilder()->entriesFromLdap($entries);
 
-$webDavServer = new WebDAVServer($listContacts);
+$webDavServer = new ServerDAV($listContacts);
 $webDavServer->start();

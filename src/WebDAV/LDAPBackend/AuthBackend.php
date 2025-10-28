@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNew\WebDAV;
+namespace Akipe\DirectoryWays\WebDAV\LDAPBackend;
 
 use Sabre\DAV\Auth\Backend\AbstractDigest;
 
 // https://github.com/sabre-io/dav/blob/master/lib/DAV/Auth/Backend/BackendInterface.php
 // https://github.com/sabre-io/dav/blob/master/lib/DAV/Auth/Backend/AbstractDigest.php
-final class DAVAuthBackendLDAP extends AbstractDigest
+final class AuthBackend extends AbstractDigest
 {
     public function __construct()
     {

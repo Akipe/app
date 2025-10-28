@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNew;
+namespace Akipe\DirectoryWays;
 
-use Akipe\LdapCarddavNew\LDAP\LDAPAttributes;
+use Akipe\DirectoryWays\LDAP\LDAPAttributes;
 
 final class ContactBuilder
 {
@@ -32,8 +32,13 @@ final class ContactBuilder
         return $contact;
     }
 
+    /**
+     * @param  array     $entries
+     * @return Contact[]
+     */
     public function entriesFromLdap(array $entries): array
     {
+        /** @var Contact[] $listContacts */
         $listContacts = [];
 
         foreach ($entries as $entry) {

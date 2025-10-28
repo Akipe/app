@@ -2,18 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNew\WebDAV;
+namespace Akipe\DirectoryWays\WebDAV\LDAPBackend;
 
-use Akipe\LdapCarddavNew\LDAP\LDAPAttributes;
+use Akipe\DirectoryWays\LDAP\LDAPAttributes;
 use Sabre\CardDAV\Backend\AbstractBackend;
 use Sabre\DAV\PropPatch;
 use Sabre\VObject\Component\VCard;
-use Akipe\LdapCarddavNew\Contact;
+use Akipe\DirectoryWays\Contact;
+use Akipe\DirectoryWays\VCardBuilder;
 use DateTimeImmutable;
 
 // https://github.com/sabre-io/dav/blob/master/lib/CardDAV/Backend/BackendInterface.php
 // https://github.com/sabre-io/dav/blob/master/lib/DAVACL/PrincipalBackend/AbstractBackend.php
-final class CardDAVBackendLDAP extends AbstractBackend
+final class CardDAVBackend extends AbstractBackend
 {
     /**
      * @param  array<Contact> $listContacts
@@ -152,19 +153,19 @@ final class CardDAVBackendLDAP extends AbstractBackend
              */
             $lastModifiedDate = false;
 
-            if (!empty($contact->modifytimestamp)) {
+            if (!empty($contact->getModifytimestamp())) {
                 $lastModifiedDate = LDAPAttributes::castTimestampToDateTime(
-                    $contact->modifytimestamp
+                    $contact->getModifytimestamp()
                 );
             }
 
             array_push(
                 $cards,
                 [
-                    'id' => $contact->entryuuid,
-                    'uri' => $contact->id,
+                    'id' => $contact->getEntryuuid(),
+                    'uri' => $contact->getId(),
                     'lastmodified' => !empty($lastModifiedDate) ? $lastModifiedDate->getTimestamp() : '0',
-                    'etag' => $contact->entryuuid,
+                    'etag' => $contact->getEntryuuid(),
                     'size' => 984,
                 ]
             );
@@ -189,46 +190,24 @@ final class CardDAVBackendLDAP extends AbstractBackend
     public function getCard($addressBookId, $cardUri)
     {
         foreach ($this->listContacts as $contact) {
-            if ($cardUri === $contact->id) {
+            if ($cardUri === $contact->getId()) {
                 /**
                  * @var DateTimeImmutable|false $lastModifiedDate
                  */
                 $lastModifiedDate = false;
 
-                if (!empty($contact->modifytimestamp)) {
+                if (!empty($contact->getModifytimestamp())) {
                     $lastModifiedDate = LDAPAttributes::castTimestampToDateTime(
-                        $contact->modifytimestamp
+                        $contact->getModifytimestamp()
                     );
                 }
 
-                $vCardAttributes = [
-                    'VERSION' => '4.0',
-                    'FN' => $contact->displayName,
-                    'EMAIL' => $contact->email,
-                    'N' => [$contact->firstName, $contact->lastName, '', '', ''],
-                    'TITLE' => $contact->title,
-                    'NOTE' => $contact->description,
-                    'UID' => $contact->entryuuid,
-                ];
-
-                $card = new VCard($vCardAttributes);
-
-                if (!empty($contact->photo)) {
-                    $card->add(
-                        'PHOTO',
-                        $contact->photo,
-                        [
-                            'ENCODING' => 'b',
-                            'TYPE' => 'JPEG',
-                            'VALUE' => 'BINARY',
-                        ]
-                    );
-                }
+                $vcard = (new VCardBuilder())->fromContact($contact);
 
                 return  [
-                    'id' => $contact->entryuuid,
-                    'carddata' => $card->serialize(),
-                    'uri' => $contact->id,
+                    'id' => $contact->getEntryuuid(),
+                    'carddata' => $vcard->serialize(),
+                    'uri' => $contact->getId(),
                     'lastmodified' => !empty($lastModifiedDate) ? $lastModifiedDate->getTimestamp() : '0',
                     'etag' => '"33f621ebc2270580581fb330cf21f4af"',
                     'size' => 984,

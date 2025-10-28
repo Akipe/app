@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNew\LDAP;
+namespace Akipe\DirectoryWays\LDAP;
 
 use DateTimeImmutable;
 
@@ -10,7 +10,7 @@ final class LDAPAttributes
 {
     public const ID = 'dn';
     public const FIRST_NAME = 'givenname';
-    public const CN = 'cb';
+    public const CN = 'cn';
     public const LAST_NAME = 'sn';
     public const DESCRIPTION = 'description';
     public const TITLE = 'title';
@@ -25,6 +25,7 @@ final class LDAPAttributes
     public const PASSWORD = 'userpassword';
     public const DATE_CREATION = 'createtimestamp';
     public const DATE_MODIFICATION = 'modifytimestamp';
+    public const OBJECT_PERSON = 'person';
 
     public static function getId(array $ldapEntry): ?string
     {

@@ -1,11 +1,11 @@
 {
-  "name": "akipe/ldap-carddav-new",
+  "name": "akipe/directory-ways",
   "type": "project",
   "license": "GPL-3.0-or-later",
   "autoload": {
     "psr-4": {
-      "Akipe\\LdapCarddavNew\\": "src/",
-      "Akipe\\LdapCarddavNewTest\\": "tests/"
+      "Akipe\\DirectoryWays\\": "src/",
+      "Akipe\\DirectoryWaysTest\\": "tests/"
     }
   },
   "authors": [

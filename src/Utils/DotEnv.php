@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNew\Utils;
+namespace Akipe\DirectoryWays\Utils;
 
 final class DotEnv
 {

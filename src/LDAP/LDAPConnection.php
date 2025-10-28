@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Akipe\LdapCarddavNew\LDAP;
+namespace Akipe\DirectoryWays\LDAP;
 
 use Exception;
 use LDAP\Connection;
